@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLeaf Freelance Income &amp; Expense Tracker ($19 spreadsheet)</title>
+<meta name="description" content="A simple spreadsheet for freelancers: know in five minutes a month what you earned, what you spent and how much to set aside for tax. $19 one-time, instant download.">
+<style>
+:root{--green:#1f7a4d;--green-d:#165c3a;--green-l:#e8f4ee;--ink:#22262a;--grey:#5b6168;--line:#e3e6e8;--bg:#fff;--soft:#f7f9f8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:1.0625rem}
+a{color:var(--green-d)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:.9rem;padding-bottom:.9rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.brand svg{width:28px;height:28px}
+nav a{margin-left:1rem;font-size:.95rem;color:var(--grey);text-decoration:none}
+nav a:hover{color:var(--green-d)}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--soft)}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .75rem}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 1rem}
+h3{font-size:1.1rem;margin:0 0 .35rem}
+p{margin:0 0 1rem}
+.lead{font-size:1.2rem;color:var(--grey);max-width:40rem}
+.price{font-size:1.6rem;font-weight:700;margin:1.25rem 0 .25rem}
+.price small{font-size:1rem;font-weight:400;color:var(--grey)}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;padding:.85rem 1.6rem;border-radius:.5rem;font-size:1.05rem}
+.btn:hover,.btn:focus{background:var(--green-d)}
+.note{font-size:.95rem;color:var(--grey);margin-top:.6rem}
+.soon{display:inline-block;background:var(--green-l);color:var(--green-d);border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:600}
+.facts{list-style:none;padding:0;margin:1.25rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;color:var(--grey);font-size:.95rem}
+.facts li::before{content:"✓ ";color:var(--green)}
+.grid{display:grid;gap:1rem;grid-template-columns:1fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.2rem}
+.card p{margin:0;color:var(--grey);font-size:.98rem}
+.two{display:grid;gap:1.5rem;grid-template-columns:1fr}
+ul.plain{padding-left:1.2rem;margin:0}
+ul.plain li{margin-bottom:.4rem}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:1rem}
+ol.steps li{counter-increment:s;position:relative;padding-left:3rem}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+/* Dashboard illustration */
+figure.mock{margin:0}
+.sheet{border:1px solid #cfd5d2;border-radius:.5rem;overflow:hidden;background:#fff;font-size:.82rem;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.sheet .bar{background:var(--green);color:#fff;padding:.5rem .8rem;font-weight:600;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.sheet .bar span{font-weight:400;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line)}
+.kpi{background:#fff;padding:.6rem .8rem}
+.kpi b{display:block;font-size:1.05rem}
+.kpi i{font-style:normal;color:var(--grey);font-size:.78rem}
+.tblwrap{overflow-x:auto}
+table.q{width:100%;border-collapse:collapse;min-width:30rem}
+table.q th,table.q td{padding:.4rem .7rem;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+table.q th:first-child,table.q td:first-child{text-align:left}
+table.q thead th{background:var(--green-l);color:var(--green-d);font-weight:600}
+table.q tfoot td{font-weight:700}
+.tabs{display:flex;gap:2px;background:#eef1ef;padding:.3rem .4rem 0;overflow-x:auto}
+.tabs span{padding:.25rem .7rem;border-radius:.3rem .3rem 0 0;background:#dde3df;color:var(--grey);white-space:nowrap}
+.tabs span.on{background:#fff;color:var(--ink);font-weight:600}
+figcaption{font-size:.9rem;color:var(--grey);margin-top:.6rem;text-align:center}
+details{border:1px solid var(--line);border-radius:.5rem;padding:.8rem 1rem;margin-bottom:.6rem;background:#fff}
+summary{cursor:pointer;font-weight:600}
+details p{margin:.6rem 0 0;color:var(--grey)}
+footer{padding:2rem 0 3rem;color:var(--grey);font-size:.9rem}
+footer a{color:var(--grey)}
+@media (min-width:44rem){
+ h1{font-size:2.6rem}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .two{grid-template-columns:1fr 1fr}
+ .kpis{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:60rem){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:30rem){nav a.opt{display:none}table.q{min-width:0;font-size:.74rem}table.q th,table.q td{padding:.4rem .35rem}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="LedgerLeaf home">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 4C14 4 6 10 6 20c0 2.3.6 4.4 1.6 6.1C10 18 15 13.5 22 11c-6 3.6-10.6 9-12.6 16.3C11 28.3 13 29 15.2 29 23 29 28 21 27 4z" fill="#1f7a4d"/></svg>
+   LedgerLeaf
+  </a>
+  <nav><a class="opt" href="#what">What you get</a><a class="opt" href="#faq">FAQ</a><a href="#support">Support</a></nav>
+ </div>
+</header>
+
+<main id="top">
+
+<section>
+ <div class="wrap">
+  <h1>LedgerLeaf Freelance Income &amp; Expense Tracker</h1>
+  <p class="lead">Know in five minutes a month what you earned, what you spent and how much to set aside for tax.</p>
+  <p>One clear spreadsheet for freelancers and solo workers who don't have a bookkeeping background. Log your invoices and expenses; the dashboard does the adding up.</p>
+  <p class="price">$19 <small>one-time · instant download</small></p>
+  <!-- Checkout URL: change ONLY the href on the next line when the Polar checkout link is ready. -->
+  <a class="btn" id="buy-link" href="#buy">Buy LedgerLeaf for $19</a>
+  <p class="note" id="buy"><span class="soon">Checkout opens soon</span> Payment, sales tax/VAT and invoices are handled by Polar, our merchant of record.</p>
+  <ul class="facts">
+   <li>Excel, Google Sheets, Numbers, LibreOffice</li>
+   <li>No macros</li>
+   <li>Works in any currency</li>
+   <li>14-day fix-or-refund if it's faulty</li>
+  </ul>
+ </div>
+</section>
+
+<section class="alt" id="what">
+ <div class="wrap">
+  <h2>What you get</h2>
+  <p>One XLSX file (English) with six sheets:</p>
+  <div class="grid">
+   <div class="card"><h3>Start</h3><p>A short how-to: what to fill in first and what each sheet is for.</p></div>
+   <div class="card"><h3>Settings</h3><p>Tax year, currency, your set-aside %, whether you're registered for sales tax/VAT/GST, and your payment terms in days.</p></div>
+   <div class="card"><h3>Income</h3><p>300 invoice rows. Status (Paid, Open, Overdue) follows your payment terms automatically, and each invoice shows its set-aside amount.</p></div>
+   <div class="card"><h3>Expenses</h3><p>500 rows with a category dropdown, business-use %, the business amount, and a "receipt kept" yes/no.</p></div>
+   <div class="card"><h3>Dashboard</h3><p>Income, expenses, result and set-aside per month and per quarter, a running set-aside, year totals, open and overdue invoices, paid this year, and receipts missing.</p></div>
+   <div class="card"><h3>Categories</h3><p>13 editable starter categories (room for up to 30), each with its total and share of your spending.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap two">
+  <div>
+   <h2>Who it's for</h2>
+   <ul class="plain">
+    <li>Freelancers, contractors and solo workers who invoice clients.</li>
+    <li>People who want a clear monthly picture without learning accounting software.</li>
+    <li>Anyone, in any country, who wants a rough tax set-aside number they choose themselves.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Who it's not for</h2>
+   <ul class="plain">
+    <li>Businesses with employees, payroll or stock to track.</li>
+    <li>Anyone who needs bank feeds, automatic imports or filing-ready tax returns.</li>
+    <li>Anyone looking for tax advice. This is a tracking tool, not an accountant.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+   <li><h3>Set it up once</h3><p>Open the file, go to Settings and enter your tax year, currency, set-aside % and payment terms.</p></li>
+   <li><h3>Log as you go</h3><p>Add each invoice on Income and each cost on Expenses. Pick a category from the dropdown.</p></li>
+   <li><h3>Check the Dashboard monthly</h3><p>See what you earned, what you spent, what's still unpaid and how much to keep aside for tax.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>A look at the Dashboard</h2>
+  <figure class="mock" aria-label="Illustration of the Dashboard sheet with example numbers">
+   <div class="sheet">
+    <div class="bar">Dashboard <span>Tax year 2026 · USD · set-aside 25%</span></div>
+    <div class="kpis">
+     <div class="kpi"><i>Income this year</i><b>$48,200</b></div>
+     <div class="kpi"><i>Expenses this year</i><b>$9,350</b></div>
+     <div class="kpi"><i>Result</i><b>$38,850</b></div>
+     <div class="kpi"><i>Set aside so far</i><b>$9,713</b></div>
+     <div class="kpi"><i>Open invoices</i><b>3 · $4,100</b></div>
+     <div class="kpi"><i>Overdue</i><b>1 · $1,200</b></div>
+     <div class="kpi"><i>Paid this year</i><b>$44,100</b></div>
+     <div class="kpi"><i>Receipts missing</i><b>2</b></div>
+    </div>
+    <div class="tblwrap">
+     <table class="q">
+      <thead><tr><th>Quarter</th><th>Income</th><th>Expenses</th><th>Result</th><th>Set-aside</th></tr></thead>
+      <tbody>
+       <tr><td>Q1</td><td>$10,800</td><td>$2,150</td><td>$8,650</td><td>$2,163</td></tr>
+       <tr><td>Q2</td><td>$12,400</td><td>$2,600</td><td>$9,800</td><td>$2,450</td></tr>
+       <tr><td>Q3</td><td>$11,900</td><td>$2,300</td><td>$9,600</td><td>$2,400</td></tr>
+       <tr><td>Q4</td><td>$13,100</td><td>$2,300</td><td>$10,800</td><td>$2,700</td></tr>
+      </tbody>
+      <tfoot><tr><td>Year</td><td>$48,200</td><td>$9,350</td><td>$38,850</td><td>$9,713</td></tr></tfoot>
+     </table>
+    </div>
+    <div class="tabs"><span>Start</span><span class="on">Dashboard</span><span>Income</span><span>Expenses</span><span>Categories</span><span>Settings</span></div>
+   </div>
+   <figcaption>Illustration of the Dashboard sheet (example numbers)</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="alt" id="faq">
+ <div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Is this tax advice?</summary><p>No. LedgerLeaf helps you track income and expenses. The set-aside % is your own estimate; it is not financial or tax advice. Check with a tax professional or your tax authority for what applies to you.</p></details>
+  <details><summary>Which apps does it work in?</summary><p>Microsoft Excel, Google Sheets (upload or import the file), Apple Numbers and LibreOffice Calc. It contains no macros.</p></details>
+  <details><summary>Which countries is it for?</summary><p>Any country. It is country-neutral: you choose your currency, tax year and set-aside %, and whether you're registered for sales tax, VAT or GST. It is written in English.</p></details>
+  <details><summary>Do I get updates?</summary><p>Yes: fixes to this version are free. If we correct an error in the file, buyers get the corrected file at no extra cost.</p></details>
+  <details><summary>Can I get a refund?</summary><p>If the file is faulty or not as described, contact us within 14 days and we'll fix it or give you a full refund. See the <a href="refund.html">refund policy</a> for the details, including the EU/EEA withdrawal rules for digital downloads.</p></details>
+  <details><summary>How does delivery work?</summary><p>Right after payment you can download the file. Polar, our merchant of record, also emails you a receipt with access to the download.</p></details>
+  <details><summary>Is AI used?</summary><p>Designed with the help of AI from our own concept; formulas built and tested by us.</p></details>
+ </div>
+</section>
+
+<section>
+ <div class="wrap two">
+  <div>
+   <h2>Refund policy, in short</h2>
+   <p>Faulty or not as described? Email us within 14 days for a fix or a full refund. EU/EEA buyers agree at checkout to immediate delivery and lose the 14-day withdrawal right once the download starts. <a href="refund.html">Full refund policy</a>.</p>
+  </div>
+  <div id="support">
+   <h2>Support</h2>
+   <p>Questions before or after buying? Email <a href="mailto:amcc.ventures@gmail.com">amcc.ventures@gmail.com</a>.</p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><a href="refund.html">Refund policy</a> · <a href="terms.html">Terms &amp; licence</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:amcc.ventures@gmail.com">amcc.ventures@gmail.com</a></p>
+  <p>LedgerLeaf is a product line of AMCC Ventures. Orders are processed by Polar, the merchant of record. Not financial or tax advice.</p>
+ </div>
+</footer>
+
+</body>
+</html>
